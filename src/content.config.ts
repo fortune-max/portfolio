@@ -26,7 +26,6 @@ const blog = defineCollection({
     description: z.string(),
     tldr: z.string().optional(),
     pubDate: z.coerce.date(),
-    archive: z.boolean().default(false),
     originalUrl: z.url().optional(),
     draft: z.boolean().default(false),
   }),

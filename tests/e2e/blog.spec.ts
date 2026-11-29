@@ -1,18 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('/blog lists current posts, then the 2016 archive', async ({ page }) => {
+test('/blog lists the posts, with no archive', async ({ page }) => {
   const res = await page.goto('/blog');
   expect(res?.status()).toBe(200);
-  const archive = page.locator('[data-archive]');
-  await expect(archive.locator('h2')).toHaveText('Archive (2016)');
-  await expect(archive.locator('li a')).toHaveCount(3);
+  expect(await page.locator('[data-current] li a').count()).toBeGreaterThan(0);
+  await expect(page.locator('[data-archive]')).toHaveCount(0);
 });
 
-test('archive post page renders with meta line and origin note', async ({ page }) => {
-  await page.goto('/blog/2016-piano-tiles-bot');
-  await expect(page.locator('main h1')).toHaveText('Python script that plays Piano Tiles');
-  await expect(page.locator('main .meta')).toHaveText(/\d{4} · \d+ min read/);
-  await expect(page.locator('main article')).toContainText('Originally published on slaycode.wordpress.com');
+test('old archive posts are gone', async ({ request }) => {
+  const res = await request.get('/blog/2016-piano-tiles-bot');
+  expect(res.status()).toBe(404);
 });
 
 test('code in posts scrolls inside its box', async ({ page, request }) => {
