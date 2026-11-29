@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { sortByDateDesc, splitArchive, visiblePosts, readingTime, hideDrafts } from '../../src/lib/posts';
+import { sortByDateDesc, visiblePosts, readingTime, hideDrafts } from '../../src/lib/posts';
 
-type Post = { id: string; data: { pubDate: Date; archive?: boolean; draft?: boolean } };
-const p = (d: string, extra: { archive?: boolean; draft?: boolean } = {}): Post => ({ id: d, data: { pubDate: new Date(d), ...extra } });
+type Post = { id: string; data: { pubDate: Date; draft?: boolean } };
+const p = (d: string, extra: { draft?: boolean } = {}): Post => ({ id: d, data: { pubDate: new Date(d), ...extra } });
 
 describe('sortByDateDesc', () => {
   it('orders newest first', () => {
@@ -13,14 +13,6 @@ describe('sortByDateDesc', () => {
     const input = [p('2016-03-01'), p('2026-11-11')];
     sortByDateDesc(input);
     expect(input[0].id).toBe('2016-03-01');
-  });
-});
-
-describe('splitArchive', () => {
-  it('separates archive posts', () => {
-    const { current, archive } = splitArchive([p('2026-01-01'), p('2016-01-01', { archive: true })]);
-    expect(current.map((x) => x.id)).toEqual(['2026-01-01']);
-    expect(archive.map((x) => x.id)).toEqual(['2016-01-01']);
   });
 });
 
