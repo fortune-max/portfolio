@@ -31,6 +31,7 @@ const og = new URL(ogImage, 'https://fme.dev').href;
     <meta property="og:image" content={og} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="9db28c13-76ee-4ff3-9f1a-20131e71644f" data-domains="fme.dev"></script>
   </head>
   <body>
     <SiteHeader />
